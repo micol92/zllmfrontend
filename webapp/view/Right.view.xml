@@ -1,0 +1,60 @@
+<mvc:View 
+    controllerName="z-llmfrontend.controller.Right"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+    <Page
+        id="right-Page"
+        showHeader="false"
+        floatingFooter="true">
+        <List
+            id="right-List"
+            noDataText="How can I help you today ?"
+            showSeparators="Inner"
+            items="{
+                path:'local>/chatHistory',
+                sorter:{
+                    path:'creation_time',
+                    descending: false
+                }
+            }">
+            <FeedListItem
+                id="_feedListItem"
+                info="{local>role}"
+                text="{local>content} - {local>fileName}"
+                timestamp="{local>creation_time}"
+                icon="{path: 'local>role', formatter: '.getIconByRole'}"
+                iconInitials="{path: 'local>role', formatter: '.getIconInitialsByRole'}"
+                showIcon="true"/>
+        </List>
+<footer>
+  <OverflowToolbar id="right-OverflowToolbar" height="auto"
+                   busy="{local>/isBusy}" busyIndicatorDelay="0">
+    <content>
+      <!-- 단일행 + Enter 전송이면 Input 권장 -->
+      <Input id="right-Input"
+             placeholder="Type your message..."
+             value="{local>/message}"
+             valueLiveUpdate="true"
+             width="100%"
+             submit=".onSendMessage">
+        <layoutData>
+          <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true"/>
+        </layoutData>
+      </Input>
+
+      <ToolbarSpacer/>
+
+      <Button icon="sap-icon://paper-plane"
+              type="Emphasized"
+              press=".onSendMessage">
+        <layoutData>
+          <OverflowToolbarLayoutData priority="AlwaysOverflow"/>
+        </layoutData>
+      </Button>
+    </content>
+  </OverflowToolbar>
+</footer>
+
+    </Page>
+</mvc:View>

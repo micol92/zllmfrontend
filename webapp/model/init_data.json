@@ -1,0 +1,12 @@
+{
+    "isDeleteable":false,
+    "isDownloadable":false,
+    "isTextAreaEnabled":true,
+    "userData":{
+        "email": "dummy.user@com",
+        "initials": "DU"
+    },
+    "chatHistory":[],
+    "conversationId": "",
+    "isNewConversation": true
+}
